@@ -6,9 +6,12 @@ import jakarta.validation.constraints.Positive;
 import java.math.BigDecimal;
 
 public record TransferRequestDto(
-        Long accountId,
+        @NotNull
+        Long fromAccountId,
+        @NotNull
+        Long toAccountId,
         @NotNull(message = "Transfer amount must not be null")
-        @Positive(message = "Transfer amount must not be negative")
+        @Positive(message = "Transfer amount must be positive")
         BigDecimal amount,
         String note
     ) {
